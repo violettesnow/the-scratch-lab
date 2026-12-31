@@ -12,172 +12,72 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>The Scratch Lab</title>
 <style>
-* { box-sizing: border-box }
-html, body { margin: 0 }
-body {
-  background: #05070d;
-  background-image: radial-gradient(1100px 560px at 50% -12%, #0c2a63 0%, transparent 62%), radial-gradient(760px 420px at 100% 100%, #082046 0%, transparent 60%);
-  color: #c0c7d1;
-  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-.wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
-}
-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 0 16px;
-  border-bottom: 1px solid #1b2c4d;
-  margin-bottom: 16px;
-}
-h1 {
-  margin: 0;
-  font-size: 1.2rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #e8fff1;
-  text-shadow: 0 0 14px rgba(57, 255, 136, .55);
-}
-.sub { color: #6b7587; font-size: .78rem; margin-top: 3px }
-.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
-button {
-  font: inherit;
-  cursor: pointer;
-  background: #0f1d36;
-  color: #c0c7d1;
-  border: 1px solid #24406e;
-  border-radius: 8px;
-  padding: 7px 12px;
-  transition: .15s;
-}
-button:hover { border-color: #39ff88; color: #fff }
-button.primary {
-  background: linear-gradient(135deg, #0a2a5e, #0f3d2a);
-  border-color: #39ff88;
-  color: #39ff88;
-  box-shadow: 0 0 12px rgba(57, 255, 136, .22);
-}
-button.danger { color: #ff8a96; border-color: #5a2b35 }
-.seg button.on { background: #39ff88; color: #04140b; border-color: #39ff88; font-weight: 600 }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px }
-.card {
-  background: linear-gradient(180deg, #0d1a33, #080f1f);
-  border: 1px solid #1b2c4d;
-  border-radius: 14px;
-  padding: 16px;
-  position: relative;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
-  overflow: hidden;
-}
-.card:before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #39ff88, transparent);
-}
-.top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start }
-.rank { font-size: .7rem; color: #39ff88; letter-spacing: .12em }
-h2 { margin: 2px 0 0; font-size: 1.05rem; color: #fff }
-.meta { color: #6b7587; font-size: .78rem }
-.actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end }
-.actions button { padding: 5px 9px; font-size: .78rem }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 }
-.stat { background: #0a1528; border: 1px solid #17294a; border-radius: 9px; padding: 7px 8px }
-.stat span { display: block; font-size: .66rem; color: #6b7587; text-transform: uppercase; letter-spacing: .06em }
-.stat b { font-size: .95rem; color: #e6edf7; font-weight: 600 }
-.stat small { font-size: .7rem; margin-left: 3px }
-.up { color: #39ff88 }
-.dn { color: #ff8a96 }
-.sec { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: #6b7587; margin: 12px 0 6px }
-.cmp { background: #0a1528; border: 1px solid #17294a; border-radius: 9px; padding: 8px 10px; margin-bottom: 6px }
-.cmp-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .82rem; color: #e6edf7; margin-bottom: 4px }
-.badge { font-size: .66rem; padding: 2px 7px; border-radius: 999px; white-space: nowrap; font-weight: 600; letter-spacing: .04em }
-.hot { color: #39ff88; background: rgba(57, 255, 136, .12); border: 1px solid #39ff88; box-shadow: 0 0 10px rgba(57, 255, 136, .35) }
-.cold { color: #8d7a80; background: rgba(140, 60, 70, .10); border: 1px solid #5a3b44 }
-.na { color: #6b7587; border: 1px solid #2a3344 }
-.lbl { font-size: .68rem; color: #6b7587; margin-top: 3px }
-.track { height: 6px; background: #111b2e; border-radius: 4px; overflow: hidden; margin-top: 2px }
-.track i { display: block; height: 100%; border-radius: 4px }
-.track i.p { background: linear-gradient(90deg, #1ea860, #39ff88) }
-.track i.t { background: linear-gradient(90deg, #4a5566, #c0c7d1) }
-.odds { list-style: none; padding: 0; margin: 0 }
-.odds li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #1b2c4d; font-size: .82rem }
-.odds b { color: #39ff88; font-weight: 600 }
-.empty { color: #6b7587; padding: 40px; text-align: center; border: 1px dashed #1b2c4d; border-radius: 14px }
-.legend { font-size: .72rem; color: #6b7587; margin-top: 14px }
-footer { font-size: .68rem; color: #4a5566; text-align: center; margin-top: 24px; padding-top: 14px; border-top: 1px solid #111b2e; line-height: 1.5 }
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 4, 10, .75);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-  z-index: 50;
-}
-.overlay[hidden] { display: none }
-.dialog {
-  background: #0a1528;
-  border: 1px solid #24406e;
-  border-radius: 14px;
-  padding: 18px;
-  width: min(760px, 100%);
-  max-height: 92vh;
-  overflow: auto;
-  box-shadow: 0 0 40px rgba(57, 255, 136, .12);
-}
-.dialog h3 { margin: 0 0 10px; color: #fff }
-.dialog h4 { margin: 14px 0 6px; color: #39ff88; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px }
-label { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; color: #6b7587 }
-input, textarea {
-  font: inherit;
-  background: #050b16;
-  color: #e6edf7;
-  border: 1px solid #24406e;
-  border-radius: 7px;
-  padding: 6px 8px;
-  width: 100%;
-}
-input:focus, textarea:focus { outline: none; border-color: #39ff88; box-shadow: 0 0 0 2px rgba(57, 255, 136, .15) }
-.tbl { overflow-x: auto; border: 1px solid #17294a; border-radius: 9px }
-table { width: 100%; border-collapse: collapse; font-size: .8rem }
-th, td { padding: 6px; text-align: left; border-bottom: 1px solid #17294a }
-th { color: #6b7587; font-weight: 500; font-size: .7rem; text-transform: uppercase }
-td input { min-width: 90px }
-.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px }
-.row.end { justify-content: flex-end }
-.hint { color: #6b7587; font-size: .8rem; margin: 0 0 8px }
-#toast {
-  position: fixed;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: #0f1d36;
-  border: 1px solid #39ff88;
-  color: #e8fff1;
-  padding: 9px 16px;
-  border-radius: 10px;
-  opacity: 0;
-  transition: .25s;
-  pointer-events: none;
-  z-index: 60;
-}
-#toast.show { opacity: 1; transform: translateX(-50%) translateY(0) }
-@media (max-width: 520px) {
-  .stats { grid-template-columns: repeat(2, 1fr) }
-  .grid { grid-template-columns: 1fr }
-}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#05070d;background-image:radial-gradient(1100px 560px at 50% -12%,#0c2a63 0%,transparent 62%),radial-gradient(760px 420px at 100% 100%,#082046 0%,transparent 60%);color:#c0c7d1;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
+.wrap{max-width:1200px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:8px 0 16px;border-bottom:1px solid #1b2c4d;margin-bottom:16px}
+h1{margin:0;font-size:1.2rem;letter-spacing:.14em;text-transform:uppercase;color:#e8fff1;text-shadow:0 0 14px rgba(57,255,136,.55)}
+.sub{color:#6b7587;font-size:.78rem;margin-top:3px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;cursor:pointer;background:#0f1d36;color:#c0c7d1;border:1px solid #24406e;border-radius:8px;padding:7px 12px;transition:.15s}
+button:hover{border-color:#39ff88;color:#fff}
+button.primary{background:linear-gradient(135deg,#0a2a5e,#0f3d2a);border-color:#39ff88;color:#39ff88;box-shadow:0 0 12px rgba(57,255,136,.22)}
+button.danger{color:#ff8a96;border-color:#5a2b35}
+.seg button.on{background:#39ff88;color:#04140b;border-color:#39ff88;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,#0d1a33,#080f1f);border:1px solid #1b2c4d;border-radius:14px;padding:16px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.4);overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,#39ff88,transparent)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rank{font-size:.7rem;color:#39ff88;letter-spacing:.12em}
+h2{margin:2px 0 0;font-size:1.05rem;color:#fff}
+.meta{color:#6b7587;font-size:.78rem}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.actions button{padding:5px 9px;font-size:.78rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:#0a1528;border:1px solid #17294a;border-radius:9px;padding:7px 8px}
+.stat span{display:block;font-size:.66rem;color:#6b7587;text-transform:uppercase;letter-spacing:.06em}
+.stat b{font-size:.95rem;color:#e6edf7;font-weight:600}
+.stat small{font-size:.7rem;margin-left:3px}
+.up{color:#39ff88}.dn{color:#ff8a96}
+.sec{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#6b7587;margin:12px 0 6px}
+.cmp{background:#0a1528;border:1px solid #17294a;border-radius:9px;padding:8px 10px;margin-bottom:6px}
+.cmp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:#e6edf7;margin-bottom:4px}
+.badge{font-size:.66rem;padding:2px 7px;border-radius:999px;white-space:nowrap;font-weight:600;letter-spacing:.04em}
+.hot{color:#39ff88;background:rgba(57,255,136,.12);border:1px solid #39ff88;box-shadow:0 0 10px rgba(57,255,136,.35)}
+.cold{color:#8d7a80;background:rgba(140,60,70,.10);border:1px solid #5a3b44}
+.na{color:#6b7587;border:1px solid #2a3344}
+.lbl{font-size:.68rem;color:#6b7587;margin-top:3px}
+.track{height:6px;background:#111b2e;border-radius:4px;overflow:hidden;margin-top:2px}
+.track i{display:block;height:100%;border-radius:4px}
+.track i.p{background:linear-gradient(90deg,#1ea860,#39ff88)}
+.track i.t{background:linear-gradient(90deg,#4a5566,#c0c7d1)}
+.odds{list-style:none;padding:0;margin:0}
+.odds li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #1b2c4d;font-size:.82rem}
+.odds b{color:#39ff88;font-weight:600}
+.empty{color:#6b7587;padding:40px;text-align:center;border:1px dashed #1b2c4d;border-radius:14px}
+.legend{font-size:.72rem;color:#6b7587;margin-top:14px}
+footer{font-size:.68rem;color:#4a5566;text-align:center;margin-top:24px;padding-top:14px;border-top:1px solid #111b2e;line-height:1.5}
+.overlay{position:fixed;inset:0;background:rgba(2,4,10,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.overlay[hidden]{display:none}
+.dialog{background:#0a1528;border:1px solid #24406e;border-radius:14px;padding:18px;width:min(760px,100%);max-height:92vh;overflow:auto;box-shadow:0 0 40px rgba(57,255,136,.12)}
+.dialog h3{margin:0 0 10px;color:#fff}
+.dialog h4{margin:14px 0 6px;color:#39ff88;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.75rem;color:#6b7587}
+input,textarea{font:inherit;background:#050b16;color:#e6edf7;border:1px solid #24406e;border-radius:7px;padding:6px 8px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:#39ff88;box-shadow:0 0 0 2px rgba(57,255,136,.15)}
+.tbl{overflow-x:auto;border:1px solid #17294a;border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th,td{padding:6px;text-align:left;border-bottom:1px solid #17294a}
+th{color:#6b7587;font-weight:500;font-size:.7rem;text-transform:uppercase}
+td input{min-width:90px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row.end{justify-content:flex-end}
+.hint{color:#6b7587;font-size:.8rem;margin:0 0 8px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f1d36;border:1px solid #39ff88;color:#e8fff1;padding:9px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -208,179 +108,122 @@ td input { min-width: 90px }
 <div id="toast"></div>
 
 <script>
-const KEY = 'the-scratch-lab-v1';
-const LEGACY_KEY = 'ga-scratch-tracker-v1';
-const SAMPLE = [
-  {
-    id: 's1', name: 'Lucky 7s (sample)', state: 'GA', number: '1234', price: 5, odds: 3.5, overrideInitial: '',
-    tiers: [
-      { amount: 5, total: 400000, remaining: 210000 },
-      { amount: 10, total: 120000, remaining: 80000 },
-      { amount: 20, total: 60000, remaining: 41000 },
-      { amount: 50, total: 15000, remaining: 9000 },
-      { amount: 100, total: 4000, remaining: 2100 },
-      { amount: 500, total: 300, remaining: 120 },
-      { amount: 5000, total: 40, remaining: 15 }
-    ]
-  },
-  {
-    id: 's2', name: 'Cash Blast (sample)', state: 'GA', number: '2201', price: 10, odds: 3.8, overrideInitial: '',
-    tiers: [
-      { amount: 10, total: 300000, remaining: 120000 },
-      { amount: 20, total: 100000, remaining: 60000 },
-      { amount: 50, total: 30000, remaining: 12000 },
-      { amount: 100, total: 8000, remaining: 3000 },
-      { amount: 500, total: 500, remaining: 200 },
-      { amount: 10000, total: 5, remaining: 2 }
-    ]
-  },
-  {
-    id: 's3', name: 'Diamond Dollars (sample)', state: 'GA', number: '3310', price: 20, odds: 4, overrideInitial: '',
-    tiers: [
-      { amount: 20, total: 200000, remaining: 90000 },
-      { amount: 40, total: 80000, remaining: 35000 },
-      { amount: 100, total: 20000, remaining: 9000 },
-      { amount: 500, total: 2000, remaining: 700 },
-      { amount: 1000, total: 400, remaining: 150 },
-      { amount: 50000, total: 4, remaining: 1 }
-    ]
-  }
+const KEY='the-scratch-lab-v1';
+const LEGACY_KEY='ga-scratch-tracker-v1';
+const SAMPLE=[
+ {id:'s1',name:'Lucky 7s (sample)',state:'GA',number:'1234',price:5,odds:3.5,overrideInitial:'',tiers:[
+   {amount:5,total:400000,remaining:210000},{amount:10,total:120000,remaining:80000},{amount:20,total:60000,remaining:41000},
+   {amount:50,total:15000,remaining:9000},{amount:100,total:4000,remaining:2100},{amount:500,total:300,remaining:120},{amount:5000,total:40,remaining:15}]},
+ {id:'s2',name:'Cash Blast (sample)',state:'GA',number:'2201',price:10,odds:3.8,overrideInitial:'',tiers:[
+   {amount:10,total:300000,remaining:120000},{amount:20,total:100000,remaining:60000},{amount:50,total:30000,remaining:12000},
+   {amount:100,total:8000,remaining:3000},{amount:500,total:500,remaining:200},{amount:10000,total:5,remaining:2}]},
+ {id:'s3',name:'Diamond Dollars (sample)',state:'GA',number:'3310',price:20,odds:4,overrideInitial:'',tiers:[
+   {amount:20,total:200000,remaining:90000},{amount:40,total:80000,remaining:35000},{amount:100,total:20000,remaining:9000},
+   {amount:500,total:2000,remaining:700},{amount:1000,total:400,remaining:150},{amount:50000,total:4,remaining:1}]}
 ];
-
-const $ = s => document.querySelector(s);
-const uid = () => Math.random().toString(36).slice(2, 10);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const sum = (arr, k) => arr.reduce((s, x) => s + (x[k] || 0), 0);
-const bad = n => n == null || !isFinite(n);
-const fmt$ = n => {
-  if (bad(n)) return '—';
-  const s = Math.abs(n);
-  const r = Math.round(s * 100) / 100;
-  const hasCents = Math.abs(r - Math.round(r)) > 1e-9;
-  const twoDec = hasCents || s < 1;
-  return (n < 0 ? '-' : '') + '$' + r.toLocaleString('en-US', { minimumFractionDigits: twoDec ? 2 : 0, maximumFractionDigits: 2 });
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(arr,k)=>arr.reduce((s,x)=>s+(x[k]||0),0);
+const bad=n=>n==null||!isFinite(n);
+const fmt$=n=>{
+  if(bad(n))return '—';
+  const s=Math.abs(n);
+  const r=Math.round(s*100)/100;
+  const hasCents=Math.abs(r-Math.round(r))>1e-9;
+  const twoDec=hasCents||s<1;
+  return (n<0?'-':'')+'$'+r.toLocaleString('en-US',{minimumFractionDigits:twoDec?2:0,maximumFractionDigits:2});
 };
-const fmtN = n => bad(n) ? '—' : Math.round(n).toLocaleString('en-US');
-const fmtPct = (n, d = 1) => bad(n) ? '—' : n.toFixed(d) + '%';
-const oneIn = n => bad(n) || n <= 0 ? '—' : '1 in ' + (n >= 100 ? Math.round(n).toLocaleString('en-US') : n.toFixed(1));
-const clampPct = x => bad(x) ? 0 : Math.max(0, Math.min(100, x * 100));
-
-let mem = null;
-function readStore() {
-  try { return localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY); } catch (e) { return mem; }
+const fmtN=n=>bad(n)?'—':Math.round(n).toLocaleString('en-US');
+const fmtPct=(n,d=1)=>bad(n)?'—':n.toFixed(d)+'%';
+const oneIn=n=>bad(n)||n<=0?'—':'1 in '+(n>=100?Math.round(n).toLocaleString('en-US'):n.toFixed(1));
+const clampPct=x=>bad(x)?0:Math.max(0,Math.min(100,x*100));
+let mem=null;
+function readStore(){
+  try{return localStorage.getItem(KEY)??localStorage.getItem(LEGACY_KEY)}catch(e){return mem}
 }
-function writeStore(v) {
-  mem = v;
-  try { localStorage.setItem(KEY, v); } catch (e) {}
+function writeStore(v){
+  mem=v;try{localStorage.setItem(KEY,v)}catch(e){}
 }
-
-function normalize(g) {
-  const st = String(g.state || 'GA').trim().toUpperCase().slice(0, 2) || 'GA';
+function normalize(g){
+  const st=String(g.state||'GA').trim().toUpperCase().slice(0,2)||'GA';
   return {
-    id: g.id || uid(),
-    name: String(g.name || 'Untitled'),
-    state: st,
-    number: String(g.number || ''),
-    price: +g.price || 0,
-    odds: +g.odds || 0,
-    overrideInitial: +g.overrideInitial || '',
-    tiers: (g.tiers || []).map(t => ({
-      amount: +t.amount || 0,
-      total: +t.total || 0,
-      remaining: +t.remaining || 0
-    }))
+    id:g.id||uid(),name:String(g.name||'Untitled'),state:st,number:String(g.number||''),
+    price:+g.price||0,odds:+g.odds||0,overrideInitial:+g.overrideInitial||'',
+    tiers:(g.tiers||[]).map(t=>({amount:+t.amount||0,total:+t.total||0,remaining:+t.remaining||0}))
   };
 }
-
-function loadGames() {
-  const raw = readStore();
-  if (raw) {
-    try {
-      const d = JSON.parse(raw);
-      if (Array.isArray(d)) return d.map(normalize);
-    } catch (e) {}
-  }
+function loadGames(){
+  const raw=readStore();
+  if(raw){try{const d=JSON.parse(raw);if(Array.isArray(d))return d.map(normalize);}catch(e){}}
   return SAMPLE.map(normalize);
 }
-
-let games = loadGames();
-let sortMode = 'value';
-let draft = null;
-
-function persist() { writeStore(JSON.stringify(games)); }
-
-function analyze(g) {
-  const price = +g.price || 0, odds = +g.odds || 0;
-  const tiers = (g.tiers || []).map(t => {
-    const total = Math.max(0, +t.total || 0);
-    return { amount: +t.amount || 0, total, remaining: Math.min(total, Math.max(0, +t.remaining || 0)) };
-  }).sort((a, b) => a.amount - b.amount);
-
-  const totalStart = sum(tiers, 'total');
-  const totalRem = sum(tiers, 'remaining');
-  const estInitial = (+g.overrideInitial > 0) ? +g.overrideInitial : totalStart * odds;
-  const low = tiers.slice(0, 3);
-  const lowTot = sum(low, 'total');
-  const lowClaimed = lowTot - sum(low, 'remaining');
-  const burn = lowTot > 0 ? lowClaimed / lowTot : 0;
-  const ticketsLeft = Math.max(0, estInitial * (1 - burn));
-  const ticketsPct = estInitial > 0 ? ticketsLeft / estInitial : 0;
-  const startEVTotal = tiers.reduce((s, t) => s + t.amount * t.total, 0);
-  const remEVTotal = tiers.reduce((s, t) => s + t.amount * t.remaining, 0);
-  const startEV = estInitial > 0 ? startEVTotal / estInitial : 0;
-  const remEV = ticketsLeft > 0 ? remEVTotal / ticketsLeft : 0;
-  const startRatio = price > 0 ? startEV / price * 100 : 0;
-  const remRatio = price > 0 ? remEV / price * 100 : 0;
-  const top = tiers[tiers.length - 1] || { amount: 0, total: 0, remaining: 0 };
-  const topPct = top.total > 0 ? top.remaining / top.total : null;
-  const mid = tiers.filter(t => t.amount >= 100 && t.amount <= 1000);
-  const midTot = sum(mid, 'total'), midRem = sum(mid, 'remaining');
-  const midPct = midTot > 0 ? midRem / midTot : null;
-  const allPct = totalStart > 0 ? totalRem / totalStart : null;
-  const ratio = p => (p == null || ticketsPct <= 0) ? null : p / ticketsPct;
-  const topOdds = (top.remaining > 0 && ticketsLeft > 0) ? ticketsLeft / top.remaining : null;
-  const rem100 = sum(tiers.filter(t => t.amount >= 100), 'remaining');
-  const mid100Odds = (rem100 > 0 && ticketsLeft > 0) ? ticketsLeft / rem100 : null;
-  const remProfit = sum(tiers.filter(t => t.amount > price), 'remaining');
-  const profitOdds = (remProfit > 0 && ticketsLeft > 0) ? ticketsLeft / remProfit : null;
-
+let games=loadGames();
+let sortMode='value';
+let draft=null;
+function persist(){writeStore(JSON.stringify(games));}
+function analyze(g){
+  const price=+g.price||0,odds=+g.odds||0;
+  const tiers=(g.tiers||[]).map(t=>{
+    const total=Math.max(0,+t.total||0);
+    return {amount:+t.amount||0,total,remaining:Math.min(total,Math.max(0,+t.remaining||0))};
+  }).sort((a,b)=>a.amount-b.amount);
+  const totalStart=sum(tiers,'total');
+  const totalRem=sum(tiers,'remaining');
+  const estInitial=(+g.overrideInitial>0)?+g.overrideInitial:totalStart*odds;
+  const low=tiers.slice(0,3);
+  const lowTot=sum(low,'total');
+  const lowClaimed=lowTot-sum(low,'remaining');
+  const burn=lowTot>0?lowClaimed/lowTot:0;
+  const ticketsLeft=Math.max(0,estInitial*(1-burn));
+  const ticketsPct=estInitial>0?ticketsLeft/estInitial:0;
+  const startEVTotal=tiers.reduce((s,t)=>s+t.amount*t.total,0);
+  const remEVTotal=tiers.reduce((s,t)=>s+t.amount*t.remaining,0);
+  const startEV=estInitial>0?startEVTotal/estInitial:0;
+  const remEV=ticketsLeft>0?remEVTotal/ticketsLeft:0;
+  const startRatio=price>0?startEV/price*100:0;
+  const remRatio=price>0?remEV/price*100:0;
+  const top=tiers[tiers.length-1]||{amount:0,total:0,remaining:0};
+  const topPct=top.total>0?top.remaining/top.total:null;
+  const mid=tiers.filter(t=>t.amount>=100&&t.amount<=1000);
+  const midTot=sum(mid,'total'),midRem=sum(mid,'remaining');
+  const midPct=midTot>0?midRem/midTot:null;
+  const allPct=totalStart>0?totalRem/totalStart:null;
+  const ratio=p=>(p==null||ticketsPct<=0)?null:p/ticketsPct;
+  const topOdds=(top.remaining>0&&ticketsLeft>0)?ticketsLeft/top.remaining:null;
+  const rem100=sum(tiers.filter(t=>t.amount>=100),'remaining');
+  const mid100Odds=(rem100>0&&ticketsLeft>0)?ticketsLeft/rem100:null;
+  const remProfit=sum(tiers.filter(t=>t.amount>price),'remaining');
+  const profitOdds=(remProfit>0&&ticketsLeft>0)?ticketsLeft/remProfit:null;
   return {
-    estInitial, burn, ticketsLeft, ticketsPct, startEV, remEV, startRatio, remRatio,
-    delta: remRatio - startRatio,
-    topAmt: top.amount, topRem: top.remaining, topPct, topRatio: ratio(topPct), topOdds,
-    midPct, midRatio: ratio(midPct),
-    allPct, allRatio: ratio(allPct),
-    mid100Odds, profitOdds
+    estInitial,burn,ticketsLeft,ticketsPct,startEV,remEV,startRatio,remRatio,
+    delta:remRatio-startRatio,
+    topAmt:top.amount,topRem:top.remaining,topPct,topRatio:ratio(topPct),topOdds,
+    midPct,midRatio:ratio(midPct),
+    allPct,allRatio:ratio(allPct),
+    mid100Odds,profitOdds
   };
 }
-
-function badge(r) {
-  if (r == null) return '<span class="badge na">N/A</span>';
-  return r > 1
-    ? `<span class="badge hot">${r.toFixed(2)}x ENRICHED/HOT</span>`
-    : `<span class="badge cold">${r.toFixed(2)}x COLD</span>`;
+function badge(r){
+  if(r==null)return '<span class="badge na">N/A</span>';
+  return r>1?`<span class="badge hot">${r.toFixed(2)}x ENRICHED/HOT</span>`:`<span class="badge cold">${r.toFixed(2)}x COLD</span>`;
 }
-
-function catRow(label, pct, ratio, tpct) {
+function catRow(label,pct,ratio,tpct){
   return `<div class="cmp">
     <div class="cmp-h"><span>${label}</span>${badge(ratio)}</div>
-    <div class="lbl">Prizes left ${fmtPct(pct == null ? null : pct * 100)}</div>
+    <div class="lbl">Prizes left ${fmtPct(pct==null?null:pct*100)}</div>
     <div class="track"><i class="p" style="width:${clampPct(pct)}%"></i></div>
-    <div class="lbl">Tickets left ${fmtPct(tpct * 100)}</div>
+    <div class="lbl">Tickets left ${fmtPct(tpct*100)}</div>
     <div class="track"><i class="t" style="width:${clampPct(tpct)}%"></i></div>
   </div>`;
 }
-
-function stat(label, val) {
-  return `<div class="stat"><span>${label}</span><b>${val}</b></div>`;
-}
-
-function card(g, a, rank) {
-  const d = a.delta;
+function stat(label,val){return `<div class="stat"><span>${label}</span><b>${val}</b></div>`;}
+function card(g,a,rank){
+  const d=a.delta;
   return `<article class="card">
     <div class="top">
       <div><div class="rank">#${rank}</div><h2>${esc(g.name)}</h2>
-        <div class="meta">${esc(g.state || 'GA')} · Game ${esc(g.number || '—')} · ${fmt$(+g.price)} ticket · ${oneIn(+g.odds)} overall</div></div>
+        <div class="meta">${esc(g.state||'GA')} · Game ${esc(g.number||'—')} · ${fmt$(+g.price)} ticket · ${oneIn(+g.odds)} overall</div></div>
       <div class="actions">
         <button data-quick="${g.id}" class="primary">Quick update</button>
         <button data-edit="${g.id}">Edit</button>
@@ -388,17 +231,17 @@ function card(g, a, rank) {
       </div>
     </div>
     <div class="stats">
-      ${stat('Est. initial', fmtN(a.estInitial))}
-      ${stat('Burn rate', fmtPct(a.burn * 100))}
-      ${stat('Est. left', fmtN(a.ticketsLeft))}
-      ${stat('Start EV', fmt$(a.startEV))}
-      ${stat('Remaining EV', fmt$(a.remEV))}
-      ${stat('Payout', `${fmtPct(a.remRatio)} <small class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : ''}${d.toFixed(1)} pts</small>`)}
+      ${stat('Est. initial',fmtN(a.estInitial))}
+      ${stat('Burn rate',fmtPct(a.burn*100))}
+      ${stat('Est. left',fmtN(a.ticketsLeft))}
+      ${stat('Start EV',fmt$(a.startEV))}
+      ${stat('Remaining EV',fmt$(a.remEV))}
+      ${stat('Payout',`${fmtPct(a.remRatio)} <small class="${d>=0?'up':'dn'}">${d>=0?'+':''}${d.toFixed(1)} pts</small>`)}
     </div>
     <div class="sec">Concentration (prizes % ÷ tickets %)</div>
-    ${catRow(`Top prize ${fmt$(a.topAmt)}`, a.topPct, a.topRatio, a.ticketsPct)}
-    ${catRow('Mid-tier $100–$1K', a.midPct, a.midRatio, a.ticketsPct)}
-    ${catRow('Overall', a.allPct, a.allRatio, a.ticketsPct)}
+    ${catRow(`Top prize ${fmt$(a.topAmt)}`,a.topPct,a.topRatio,a.ticketsPct)}
+    ${catRow('Mid-tier $100–$1K',a.midPct,a.midRatio,a.ticketsPct)}
+    ${catRow('Overall',a.allPct,a.allRatio,a.ticketsPct)}
     <div class="sec">Current odds</div>
     <ul class="odds">
       <li>Top prize <b>${oneIn(a.topOdds)}</b></li>
@@ -407,59 +250,51 @@ function card(g, a, rank) {
     </ul>
   </article>`;
 }
-
-function render() {
-  const rows = games.map(g => ({ g, a: analyze(g) }));
-  const cmp = {
-    value: (x, y) => y.a.remRatio - x.a.remRatio,
-    mid: (x, y) => (y.a.midRatio ?? -1e9) - (x.a.midRatio ?? -1e9),
-    jackpot: (x, y) => (x.a.topOdds ?? 1e18) - (y.a.topOdds ?? 1e18)
+function render(){
+  const rows=games.map(g=>({g,a:analyze(g)}));
+  const cmp={
+    value:(x,y)=>y.a.remRatio-x.a.remRatio,
+    mid:(x,y)=>(y.a.midRatio??-1e9)-(x.a.midRatio??-1e9),
+    jackpot:(x,y)=>(x.a.topOdds??1e18)-(y.a.topOdds??1e18)
   };
-  let list = sortMode === 'jackpot' ? rows.filter(r => r.a.topRem > 0) : rows;
-  list = [...list].sort(cmp[sortMode]);
-  document.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === sortMode));
-  $('#board').innerHTML = list.length ? list.map((r, i) => card(r.g, r.a, i + 1)).join('') : '<div class="empty">No games to show in this view.</div>';
-  $('#count').textContent = games.length + ' game' + (games.length === 1 ? '' : 's') + ' tracked';
+  let list=sortMode==='jackpot'?rows.filter(r=>r.a.topRem>0):rows;
+  list=[...list].sort(cmp[sortMode]);
+  document.querySelectorAll('[data-sort]').forEach(b=>b.classList.toggle('on',b.dataset.sort===sortMode));
+  $('#board').innerHTML=list.length?list.map((r,i)=>card(r.g,r.a,i+1)).join(''):'<div class="empty">No games to show in this view.</div>';
+  $('#count').textContent=games.length+' game'+(games.length===1?'':'s')+' tracked';
 }
-
-function toast(msg) {
-  const t = $('#toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200);
 }
-
-function parseBulk(text) {
-  const out = [];
-  text.split(/\r?\n/).forEach(line => {
-    const raw = line.trim();
-    if (!raw) return;
-    const nums = raw.match(/\$?\d[\d,]*(\.\d+)?/g);
-    if (!nums) return;
-    const vals = nums.map(n => parseFloat(n.replace(/[$,]/g, '')));
-    if (vals.length < 2) return;
-    const total = vals[1];
-    out.push({ amount: vals[0], total, remaining: vals.length >= 3 ? vals[2] : total });
+function parseBulk(text){
+  const out=[];
+  text.split(/\r?\n/).forEach(line=>{
+    const raw=line.trim();if(!raw)return;
+    const nums=raw.match(/\$?\d[\d,]*(\.\d+)?/g);
+    if(!nums)return;
+    const vals=nums.map(n=>parseFloat(n.replace(/[$,]/g,'')));
+    if(vals.length<2)return;
+    const total=vals[1];
+    out.push({amount:vals[0],total,remaining:vals.length>=3?vals[2]:total});
   });
   return out;
 }
-
-function editHTML() {
-  const isNew = !games.some(g => g.id === draft.id);
-  return `<h3>${isNew ? 'Add game' : 'Edit game'}</h3>
+function editHTML(){
+  const isNew=!games.some(g=>g.id===draft.id);
+  return `<h3>${isNew?'Add game':'Edit game'}</h3>
   <div class="grid2">
     <label>Game name<input id="fName" value="${esc(draft.name)}"></label>
-    <label>State<input id="fState" maxlength="2" value="${esc(draft.state || 'GA')}"></label>
+    <label>State<input id="fState" maxlength="2" value="${esc(draft.state||'GA')}"></label>
     <label>Game number<input id="fNum" value="${esc(draft.number)}"></label>
     <label>Ticket price ($)<input id="fPrice" type="number" step="any" min="0" value="${draft.price}"></label>
     <label>Overall odds (1 in X)<input id="fOdds" type="number" step="any" min="0" value="${draft.odds}"></label>
-    <label>Manual initial tickets (optional)<input id="fOverride" type="number" min="0" value="${draft.overrideInitial || ''}"></label>
+    <label>Manual initial tickets (optional)<input id="fOverride" type="number" min="0" value="${draft.overrideInitial||''}"></label>
   </div>
   <h4>Prize tiers</h4>
   <div class="tbl"><table>
     <thead><tr><th>Prize ($)</th><th>Total starting</th><th>Remaining</th><th></th></tr></thead>
-    <tbody id="tierBody">${draft.tiers.map((t, i) => `<tr>
+    <tbody id="tierBody">${draft.tiers.map((t,i)=>`<tr>
       <td><input data-k="amount" type="number" step="any" value="${t.amount}"></td>
       <td><input data-k="total" type="number" min="0" value="${t.total}"></td>
       <td><input data-k="remaining" type="number" min="0" value="${t.remaining}"></td>
@@ -470,134 +305,129 @@ function editHTML() {
   <div class="row"><button data-act="parse">Parse into tier table (replaces tiers)</button></div>
   <div class="row end"><button data-act="close">Cancel</button><button data-act="saveEdit" class="primary">Save game</button></div>`;
 }
-
-function quickHTML() {
+function quickHTML(){
   return `<h3>Quick update: ${esc(draft.name)}</h3>
   <p class="hint">Update remaining prizes only.</p>
   <div class="tbl"><table>
     <thead><tr><th>Prize ($)</th><th>Total</th><th>Remaining</th></tr></thead>
-    <tbody>${draft.tiers.map((t, i) => `<tr>
+    <tbody>${draft.tiers.map((t,i)=>`<tr>
       <td>${fmt$(t.amount)}</td><td>${fmtN(t.total)}</td>
       <td><input data-qi="${i}" type="number" min="0" max="${t.total}" value="${t.remaining}"></td></tr>`).join('')}</tbody></table></div>
   <div class="row end"><button data-act="close">Cancel</button><button data-act="saveQuick" class="primary">Save</button></div>`;
 }
-
-function show(html) { $('#mBody').innerHTML = html; $('#modal').hidden = false; }
-function closeModal() { $('#modal').hidden = true; draft = null; }
-
-function openEdit(id) {
-  const g = id ? games.find(x => x.id === id) : null;
-  draft = g ? JSON.parse(JSON.stringify(g)) : { id: uid(), name: '', state: 'GA', number: '', price: 5, odds: '', overrideInitial: '', tiers: [{ amount: '', total: '', remaining: '' }] };
+function show(html){$('#mBody').innerHTML=html;$('#modal').hidden=false;}
+function closeModal(){$('#modal').hidden=true;draft=null;}
+function openEdit(id){
+  const g=id?games.find(x=>x.id===id):null;
+  draft=g?JSON.parse(JSON.stringify(g)):{id:uid(),name:'',state:'GA',number:'',price:5,odds:'',overrideInitial:'',tiers:[{amount:'',total:'',remaining:''}]};
   show(editHTML());
 }
-
-function openQuick(id) {
-  const g = games.find(x => x.id === id);
-  if (!g) return;
-  draft = JSON.parse(JSON.stringify(g));
-  show(quickHTML());
+function openQuick(id){
+  const g=games.find(x=>x.id===id);if(!g)return;
+  draft=JSON.parse(JSON.stringify(g));show(quickHTML());
 }
-
-function readForm() {
-  if (!$('#fName')) return;
-  draft.name = $('#fName').value.trim();
-  draft.state = ($('#fState').value.trim().toUpperCase().slice(0, 2)) || 'GA';
-  draft.number = $('#fNum').value.trim();
-  draft.price = parseFloat($('#fPrice').value) || 0;
-  draft.odds = parseFloat($('#fOdds').value) || 0;
-  draft.overrideInitial = parseFloat($('#fOverride').value) || 0;
-  draft.tiers = [...document.querySelectorAll('#tierBody tr')].map(tr => {
-    const g = k => parseFloat(tr.querySelector(`[data-k="${k}"]`).value) || 0;
-    return { amount: g('amount'), total: g('total'), remaining: g('remaining') };
+function readForm(){
+  if(!$('#fName'))return;
+  draft.name=$('#fName').value.trim();
+  draft.state=($('#fState').value.trim().toUpperCase().slice(0,2))||'GA';
+  draft.number=$('#fNum').value.trim();
+  draft.price=parseFloat($('#fPrice').value)||0;
+  draft.odds=parseFloat($('#fOdds').value)||0;
+  draft.overrideInitial=parseFloat($('#fOverride').value)||0;
+  draft.tiers=[...document.querySelectorAll('#tierBody tr')].map(tr=>{
+    const g=k=>parseFloat(tr.querySelector(`[data-k="${k}"]`).value)||0;
+    return {amount:g('amount'),total:g('total'),remaining:g('remaining')};
   });
 }
-
-function saveEdit() {
+function saveEdit(){
   readForm();
-  if (!draft.name) return toast('Game name is required');
-  if (!(draft.odds > 0)) return toast('Enter overall odds');
-  if (!draft.tiers.length) return toast('Add at least one prize tier');
-  draft.tiers = draft.tiers.map(t => ({ amount: +t.amount || 0, total: +t.total || 0, remaining: Math.min(+t.total || 0, Math.max(0, +t.remaining || 0)) }));
-  draft = normalize(draft);
-  const i = games.findIndex(g => g.id === draft.id);
-  if (i >= 0) games[i] = draft; else games.push(draft);
-  persist(); closeModal(); render(); toast('Saved');
+  if(!draft.name)return toast('Game name is required');
+  if(!(draft.odds>0))return toast('Enter overall odds');
+  if(!draft.tiers.length)return toast('Add at least one prize tier');
+  draft.tiers=draft.tiers.map(t=>({amount:+t.amount||0,total:+t.total||0,remaining:Math.min(+t.total||0,Math.max(0,+t.remaining||0))}));
+  draft=normalize(draft);
+  const i=games.findIndex(g=>g.id===draft.id);
+  if(i>=0)games[i]=draft;else games.push(draft);
+  persist();closeModal();render();toast('Saved');
 }
-
-function saveQuick() {
-  document.querySelectorAll('[data-qi]').forEach(inp => {
-    const t = draft.tiers[+inp.dataset.qi];
-    t.remaining = Math.max(0, Math.min(+t.total || 0, +inp.value || 0));
+function saveQuick(){
+  document.querySelectorAll('[data-qi]').forEach(inp=>{
+    const t=draft.tiers[+inp.dataset.qi];
+    t.remaining=Math.max(0,Math.min(+t.total||0,+inp.value||0));
   });
-  const i = games.findIndex(g => g.id === draft.id);
-  if (i >= 0) games[i].tiers = draft.tiers;
-  persist(); closeModal(); render(); toast('Updated');
+  const i=games.findIndex(g=>g.id===draft.id);
+  if(i>=0)games[i].tiers=draft.tiers;
+  persist();closeModal();render();toast('Updated');
 }
-
-$('#addBtn').onclick = () => openEdit(null);
-document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { sortMode = b.dataset.sort; render(); });
-
-$('#board').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  if (b.dataset.edit) openEdit(b.dataset.edit);
-  else if (b.dataset.quick) openQuick(b.dataset.quick);
-  else if (b.dataset.del) {
-    const g = games.find(x => x.id === b.dataset.del);
-    if (g && confirm(`Delete "${g.name}"?`)) { games = games.filter(x => x.id !== g.id); persist(); render(); }
+$('#addBtn').onclick=()=>openEdit(null);
+document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{sortMode=b.dataset.sort;render();});
+$('#board').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit)openEdit(b.dataset.edit);
+  else if(b.dataset.quick)openQuick(b.dataset.quick);
+  else if(b.dataset.del){
+    const g=games.find(x=>x.id===b.dataset.del);
+    if(g&&confirm(`Delete "${g.name}"?`)){games=games.filter(x=>x.id!==g.id);persist();render();}
   }
 });
-
-$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
-$('#mBody').addEventListener('click', e => {
-  const el = e.target.closest('[data-act]');
-  if (!el) return;
-  const act = el.dataset.act;
-  if (act === 'close') closeModal();
-  else if (act === 'addTier') { readForm(); draft.tiers.push({ amount: '', total: '', remaining: '' }); show(editHTML()); }
-  else if (act === 'delTier') { readForm(); draft.tiers.splice(+el.dataset.idx, 1); show(editHTML()); }
-  else if (act === 'parse') {
-    readForm();
-    const p = parseBulk($('#bulk').value);
-    if (!p.length) return toast('No prize rows found');
-    draft.tiers = p; show(editHTML()); toast(p.length + ' tiers imported');
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+$('#mBody').addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const act=el.dataset.act;
+  if(act==='close')closeModal();
+  else if(act==='addTier'){readForm();draft.tiers.push({amount:'',total:'',remaining:''});show(editHTML());}
+  else if(act==='delTier'){readForm();draft.tiers.splice(+el.dataset.idx,1);show(editHTML());}
+  else if(act==='parse'){
+    readForm();const p=parseBulk($('#bulk').value);
+    if(!p.length)return toast('No prize rows found');
+    draft.tiers=p;show(editHTML());toast(p.length+' tiers imported');
   }
-  else if (act === 'saveEdit') saveEdit();
-  else if (act === 'saveQuick') saveQuick();
+  else if(act==='saveEdit')saveEdit();
+  else if(act==='saveQuick')saveQuick();
 });
-
-$('#exportBtn').onclick = () => {
-  const blob = new Blob([JSON.stringify(games, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'the-scratch-lab-' + new Date().toISOString().slice(0, 10) + '.json';
-  document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+$('#exportBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify(games,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='the-scratch-lab-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 };
-
-$('#importBtn').onclick = () => $('#importFile').click();
-$('#importFile').onchange = e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const d = JSON.parse(r.result);
-      if (!Array.isArray(d)) throw new Error('expected a list of games');
-      games = d.map(normalize); persist(); render(); toast('Imported ' + games.length + ' games');
-    } catch (err) { toast('Import failed: ' + err.message); }
+$('#importBtn').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!Array.isArray(d))throw new Error('expected a list of games');
+      games=d.map(normalize);persist();render();toast('Imported '+games.length+' games');
+    }catch(err){toast('Import failed: '+err.message);}
   };
   r.readAsText(f);
-  e.target.value = '';
+  e.target.value='';
 };
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
   });
 }
-
 render();
+
+async function syncFromGamesJson(){
+  try{
+    const res=await fetch('./games.json',{cache:'no-store'});
+    if(!res.ok)return;
+    const data=await res.json();
+    if(Array.isArray(data)&&data.length>0){
+      games=data.map(normalize);
+      persist();
+      render();
+      toast('Loaded '+games.length+' live GA games');
+    }
+  }catch(e){}
+}
+syncFromGamesJson();
 </script>
 </body>
 </html>
